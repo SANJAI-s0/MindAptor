@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Question{% endblock %}
+{% block content %}
+<h2>Question</h2>
+<p>{{ question.text }}</p>
+<form method="post">
+  {% csrf_token %}
+  <div><label><input type="radio" name="choice" value="A"> A) {{ question.choice_a }}</label></div>
+  <div><label><input type="radio" name="choice" value="B"> B) {{ question.choice_b }}</label></div>
+  {% if question.choice_c %}<div><label><input type="radio" name="choice" value="C"> C) {{ question.choice_c }}</label></div>{% endif %}
+  {% if question.choice_d %}<div><label><input type="radio" name="choice" value="D"> D) {{ question.choice_d }}</label></div>{% endif %}
+  <button type="submit">Submit</button>
+</form>
+{% endblock %}

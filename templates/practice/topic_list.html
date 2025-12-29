@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Practice Topics{% endblock %}
+{% block content %}
+<h2 data-aos="fade-up">Practice Topics</h2>
+<ul class="list" data-aos="fade-up" data-aos-delay="60">
+  {% for t in topics %}
+    <li><a href="{% url 'practice:topic_detail' t.slug %}">{{ t.title }}</a></li>
+  {% empty %}
+    <li class="small muted">No topics found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

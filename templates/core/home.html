@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Home - Aptitude Site{% endblock %}
+{% block content %}
+<div class="hero card" data-aos="fade-up">
+  <div class="hero-left">
+    <h1>Welcome to MindAptor</h1>
+    <p>Practice placement-level aptitude topics with notes and tests.</p>
+    <p class="small muted">Structured lessons, practice questions, and timed tests to help you prepare for placements and competitive exams.</p>
+  </div>
+  <div class="hero-right">
+    <!-- small call-to-action -->
+    <a class="button" href="{% url 'practice:topic_list' %}" style="display:inline-block;margin-top:12px;padding:10px 16px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;">Start Practicing</a>
+  </div>
+</div>
+
+<h2 style="margin-top:28px">Featured topics</h2>
+<div class="grid">
+  <a class="topic-card" href="{% url 'practice:topic_detail' 'time-work' %}" data-aos="fade-up" data-aos-delay="50">
+    <h3>Time & Work</h3>
+    <p class="muted">Classic time & work problems — formulas and shortcut methods for quick answers.</p>
+  </a>
+
+  <a class="topic-card" href="{% url 'practice:topic_detail' 'probability' %}" data-aos="fade-up" data-aos-delay="100">
+    <h3>Probability</h3>
+    <p class="muted">Placement-style probability questions with step-by-step solutions.</p>
+  </a>
+
+  <a class="topic-card" href="{% url 'practice:topic_detail' 'number-series' %}" data-aos="fade-up" data-aos-delay="150">
+    <h3>Number Series</h3>
+    <p class="muted">Series patterns, spotting rules, and time-saving techniques for tests.</p>
+  </a>
+</div>
+{% endblock %}

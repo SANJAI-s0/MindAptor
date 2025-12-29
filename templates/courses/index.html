@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h2 data-aos="fade-up">Courses</h2>
+<ul class="list" data-aos="fade-up" data-aos-delay="60">
+  {% for c in courses %}
+    <li><a href="{% url 'courses:detail' c.slug %}">{{ c.title }}</a></li>
+  {% empty %}
+    <li class="small muted">No courses yet. Add some in the admin.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

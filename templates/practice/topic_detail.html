@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.title }}{% endblock %}
+{% block content %}
+<h2>{{ topic.title }}</h2>
+<p>{{ topic.description }}</p>
+
+<h3>Questions</h3>
+<ul>
+  {% for q in topic.questions.all %}
+    <li><a href="{% url 'practice:question_detail' q.pk %}">{{ q.text|truncatechars:80 }}</a> — {{ q.get_difficulty_display }}</li>
+  {% empty %}
+    <li>No questions for this topic yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
